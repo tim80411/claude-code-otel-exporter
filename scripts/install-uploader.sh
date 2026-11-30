@@ -12,6 +12,11 @@ if [ ! -f "$UPLOAD_SCRIPT" ]; then
   exit 1
 fi
 
+if ! command -v zstd >/dev/null 2>&1; then
+  echo "Error: zstd not found. Run: brew install zstd"
+  exit 1
+fi
+
 chmod +x "$UPLOAD_SCRIPT"
 
 mkdir -p "$PLIST_DIR"
